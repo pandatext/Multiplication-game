@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Groups Interactive Activity</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f0f8ff;
+        }
+        .nav-buttons { margin-bottom: 20px; }
+        button.nav-btn {
+            padding: 10px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        button.nav-btn.active { background: #2980b9; box-shadow: inset 0 3px 5px rgba(0,0,0,0.2); }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            display: none;
+        }
+        .container.active { display: block; }
+
+        h2 { color: #333; margin-bottom: 15px; }
+        
+        /* Balloon Activity Specific Styles */
+        .balloon-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: #fdfdfd;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .balloon-group {
+            border: 2px dashed #ccc;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .balloon-group.highlight { border-color: #3498db; background: #ebf5fb; }
+        .balloon-img { font-size: 30px; display: inline-block; }
+
+        /* Smiley Activity Styles */
+        .groups-container { display: flex; justify-content: space-around; margin-bottom: 30px; }
+        .group-box {
+            width: 100px; height: 100px; border: 3px solid #333; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px; cursor: pointer; background: #fff;
+        }
+
+        /* Inputs */
+        .row { display: flex; align-items: center; gap: 10px; font-size: 22px; margin-top: 15px; }
+        input {
+            width: 50px; height: 35px; text-align: center; font-size: 20px;
+            border: 0; border-bottom: 2px solid #333; outline: none; background: transparent;
+        }
+        .label-text { width: 180px; display: inline-block; }
+        .success { color: #2ecc71; font-weight: bold; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="nav-buttons">
+    <button class="nav-btn active" onclick="showAct(1)">Activity 1: Smileys</button>
+    <button class="nav-btn" onclick="showAct(2)">Activity 2: Balloons</button>
+</div>
+
+<div id="act1" class="container active">
+    <h2>13) Draw 3 groups of 2 smileys each</h2>
+    <div class="groups-container">
+        <div class="group-box" id="sbox1" onclick="addSmiley('sbox1')"></div>
+        <div class="group-box" id="sbox2" onclick="addSmiley('sbox2')"></div>
+        <div class="group-box" id="sbox3" onclick="addSmiley('sbox3')"></div>
+    </div>
+    <div class="row">
+        <input type="number" id="a1"> + <input type="number" id="a2"> + <input type="number" id="a3"> = <input type="number" id="aTotal">
+    </div>
+    <div class="row">3 times 2 = <input type="number" id="aMult" style="width: 100px;"></div>
+    <div id="msg1" class="success">🌟 Correct! 3 groups of 2 = 6.</div>
+</div>
+
+<div id="act2" class="container">
+    <h2>Count the Balloon Groups</h2>
+    <div class="balloon-area">
+        <div class="balloon-group" onclick="this.classList.toggle('highlight')">🎈🎈<br>🎈🎈</div>
+        <div class="balloon-group" onclick="this.classList.toggle('highlight')">🎈🎈<br>🎈🎈</div>
+        <div class="balloon-group" onclick="this.classList.toggle('highlight')">🎈🎈<br>🎈🎈</div>
+        <div class="balloon-group" onclick="this.classList.toggle('highlight')">🎈🎈<br>🎈🎈</div>
+        <div class="balloon-group" onclick="this.classList.toggle('highlight')">🎈🎈<br>🎈🎈</div>
+    </div>
+    <div class="row"><input type="number" id="b1"> <span class="label-text">groups</span></div>
+    <div class="row"><input type="number" id="b2"> <span class="label-text">in each group</span></div>
+    <div class="row"><input type="number" id="b3"> <span class="label-text">balloons in all</span></div>
+    <div id="msg2" class="success">🎈 Fantastic! 5 groups of 4 is 20!</div>
+</div>
+
+<script>
+    const smileyState = { sbox1: 0, sbox2: 0, sbox3: 0 };
+
+    function showAct(num) {
+        document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('act' + num).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function addSmiley(id) {
+        if (smileyState[id] < 2) {
+            smileyState[id]++;
+            document.getElementById(id).innerText = "😊".repeat(smileyState[id]);
+            checkAct1();
+        }
+    }
+
+    function checkAct1() {
+        const vals = [
+            document.getElementById('a1').value, document.getElementById('a2').value,
+            document.getElementById('a3').value, document.getElementById('aTotal').value,
+            document.getElementById('aMult').value
+        ];
+        if (vals[0]==2 && vals[1]==2 && vals[2]==2 && vals[3]==6 && vals[4]==6) {
+            document.getElementById('msg1').style.display = 'block';
+        }
+    }
+
+    function checkAct2() {
+        const g = document.getElementById('b1').value;
+        const e = document.getElementById('b2').value;
+        const t = document.getElementById('b3').value;
+        if (g == 5 && e == 4 && t == 20) {
+            document.getElementById('msg2').style.display = 'block';
+        }
+    }
+
+    document.querySelectorAll('#act1 input').forEach(i => i.addEventListener('input', checkAct1));
+    document.querySelectorAll('#act2 input').forEach(i => i.addEventListener('input', checkAct2));
+</script>
+
+</body>
+</html>
